@@ -125,6 +125,30 @@
 
   footer{border-top:1px solid var(--line);padding:28px 0;color:#9a9aa0;font-size:12.5px}
   .foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+  /* 赞赏 */
+  .donate{background:#fff;border-top:1px solid var(--line)}
+  .donate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:20px;justify-content:center}
+  .qr-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+  .qr-card img{width:100%;max-width:200px;border-radius:10px;display:block;margin:0 auto 12px;background:#fff}
+  .qr-card h3{font-size:14px;font-weight:600;margin-bottom:2px}
+  .qr-card p{font-size:12px;color:var(--muted)}
+  .donate-note{text-align:center;font-size:12.5px;color:#9a9aa0;margin-top:18px}
+  @media(max-width:560px){.donate-grid{grid-template-columns:1fr;max-width:260px;margin:0 auto}}
+
+  /* 更新日志 */
+  .changelog{max-width:720px;margin:0 auto}
+  .release{position:relative;padding:0 0 26px 26px;border-left:2px solid #e6e6eb}
+  .release:last-child{border-left-color:transparent;padding-bottom:0}
+  .release::before{content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;border-radius:50%;
+    background:var(--blue);box-shadow:0 0 0 3px rgba(10,132,255,.15)}
+  .release-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .ver{font-size:15px;font-weight:600}
+  .date{font-size:12.5px;color:#9a9aa0}
+  .tag{font-size:11px;color:#0a5bd0;background:rgba(10,132,255,.1);border-radius:6px;padding:2px 7px}
+  .release ul{list-style:none;display:grid;gap:6px}
+  .release li{font-size:13.5px;color:var(--muted);padding-left:14px;position:relative}
+  .release li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#c7c7cc}
 </style>
 </head>
 <body>
@@ -136,8 +160,9 @@
       <a href="#features">功能</a>
       <a href="#install">安装</a>
       <a href="#faq">常见问题</a>
+      <a href="#changelog">更新日志</a>
     </nav>
-    <a class="btn" href="downloads/ClipBridge-1.0.dmg" download>下载 macOS 版</a>
+    <a class="btn" href="downloads/ClipBridge-1.0.1.dmg" download>下载 macOS 版</a>
   </div>
 </header>
 
@@ -149,7 +174,7 @@
         <h1>Mac 与手机，<br>复制粘贴<em>无缝衔接</em></h1>
         <p class="lede">ClipBridge 让 Mac 上复制的内容直接出现在华为手机剪贴板里；手机复制的，点一下就能到 Mac。全程局域网点对点传输，不经过任何服务器。</p>
         <div class="cta">
-          <a class="btn" href="downloads/ClipBridge-1.0.dmg" download>下载 macOS 版 · 1.1 MB</a>
+          <a class="btn" href="downloads/ClipBridge-1.0.1.dmg" download>下载 macOS 版 · 1.3 MB</a>
           <a class="btn ghost" href="#install">查看安装说明</a>
         </div>
         <p class="meta">macOS 13 及以上 · 搭配 HarmonyOS NEXT 手机</p>
@@ -263,12 +288,69 @@
       <img src="assets/icon.png" alt="ClipBridge">
       <h2>现在就把剪贴板连起来</h2>
       <p>下载 macOS 版，搭配手机端即可使用</p>
-      <a class="btn" href="downloads/ClipBridge-1.0.dmg" download>下载 ClipBridge-1.0.dmg</a>
-      <div class="meta">macOS 13+ · 1.1 MB</div>
+      <a class="btn" href="downloads/ClipBridge-1.0.1.dmg" download>下载 ClipBridge-1.0.1.dmg</a>
+      <div class="meta">macOS 13+ · 1.3 MB</div>
       <div><span class="soon">HarmonyOS 版本内测中</span></div>
     </div>
   </section>
 </main>
+
+<section class="donate" id="donate">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>如果它帮到了你</h2>
+      <p>赞赏完全自愿，不影响任何功能</p>
+    </div>
+    <div class="donate-grid">
+      <div class="qr-card">
+        <img src="assets/alipay_qr_web.jpg" alt="支付宝收款码">
+        <h3>支付宝</h3>
+        <p>扫码支持作者</p>
+      </div>
+      <div class="qr-card">
+        <img src="assets/wechat_qr_web.jpg" alt="微信赞赏码">
+        <h3>微信</h3>
+        <p>请我喝瓶饮料</p>
+      </div>
+    </div>
+    <p class="donate-note">感谢每一位使用和支持 ClipBridge 的人</p>
+  </div>
+</section>
+
+<section id="changelog">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>更新日志</h2>
+      <p>持续改进中</p>
+    </div>
+    <div class="changelog">
+      <div class="release">
+        <div class="release-head">
+          <span class="ver">v1.0.1</span>
+          <span class="tag">最新</span>
+          <span class="date">2026-12-09</span>
+        </div>
+        <ul>
+          <li>新增应用内「使用说明」与「赞赏支持」</li>
+          <li>修复停止服务后重新启动无法自动连接的问题</li>
+          <li>新增 Bonjour 自动发现与心跳重连</li>
+          <li>统一状态栏与底部安全区配色</li>
+        </ul>
+      </div>
+      <div class="release">
+        <div class="release-head">
+          <span class="ver">v1.0.0</span>
+          <span class="date">2026-12-09</span>
+        </div>
+        <ul>
+          <li>首个版本：Mac 与华为手机双向剪贴板同步</li>
+          <li>支持文字与图片，局域网直连、配对码校验</li>
+          <li>Mac 菜单栏常驻，⌥⌘V 唤出面板</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
 <footer>
   <div class="wrap foot">
