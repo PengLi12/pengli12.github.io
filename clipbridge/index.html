@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipBridge · Mac 与华为手机的剪贴板同步</title>
+<meta name="description" content="ClipBridge 让 Mac 与华为手机在同一局域网内共享剪贴板：Mac 复制，手机直接粘贴；手机复制，一键送到 Mac。不经过云端，无需账号。">
+<link rel="icon" href="assets/icon.png">
+<style>
+  :root{
+    --blue:#0a84ff;
+    --blue-dark:#0060df;
+    --ink:#1d1d1f;
+    --muted:#6e6e73;
+    --line:#e6e6eb;
+    --bg:#f5f5f7;
+    --card:#ffffff;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* 导航 */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(180%) blur(18px);background:rgba(245,245,247,.82);border-bottom:1px solid rgba(0,0,0,.06)}
+  .nav{display:flex;align-items:center;gap:28px;height:58px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:16px}
+  .brand img{width:26px;height:26px;border-radius:7px}
+  .nav-links{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--ink)}
+  .nav .btn{font-size:13px;padding:7px 15px}
+  @media(max-width:720px){.nav-links{display:none}}
+
+  /* 按钮 */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    background:var(--blue);color:#fff;border-radius:980px;padding:12px 24px;
+    font-size:15px;font-weight:500;transition:.18s;border:1px solid transparent}
+  .btn:hover{background:var(--blue-dark);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{background:#fff;border-color:#d6d6dc}
+
+  /* Hero */
+  .hero{padding:72px 0 64px;background:
+    radial-gradient(900px 420px at 78% -8%,rgba(10,132,255,.16),transparent 62%),
+    radial-gradient(700px 360px at 12% 0%,rgba(10,132,255,.07),transparent 60%);}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#0a5bd0;
+    background:rgba(10,132,255,.1);border:1px solid rgba(10,132,255,.18);
+    padding:5px 12px;border-radius:980px;margin-bottom:20px}
+  h1{font-size:46px;line-height:1.16;letter-spacing:-.02em;font-weight:600;margin-bottom:16px}
+  h1 em{font-style:normal;color:var(--blue)}
+  .lede{font-size:17px;color:var(--muted);max-width:480px;margin-bottom:28px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .meta{font-size:12.5px;color:#9a9aa0}
+  .phone{justify-self:center;position:relative}
+  .phone img{width:300px;border-radius:34px;box-shadow:0 24px 60px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.06);display:block}
+  .phone::after{content:"";position:absolute;inset:auto 0 -28px 0;height:40px;
+    background:radial-gradient(closest-side,rgba(0,0,0,.16),transparent);filter:blur(8px);z-index:-1}
+  @media(max-width:880px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    h1{font-size:34px}
+    .phone img{width:250px}
+  }
+
+  /* 通用 section */
+  section{padding:64px 0}
+  .section-head{text-align:center;margin-bottom:38px}
+  .section-head h2{font-size:30px;letter-spacing:-.015em;font-weight:600;margin-bottom:10px}
+  .section-head p{color:var(--muted);font-size:15px}
+
+  /* 功能卡片 */
+  .features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .feature{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .feature .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    background:rgba(10,132,255,.1);color:var(--blue);margin-bottom:14px}
+  .feature .ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round}
+  .feature h3{font-size:15px;font-weight:600;margin-bottom:6px}
+  .feature p{font-size:13.5px;color:var(--muted);line-height:1.6}
+  @media(max-width:880px){.features{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.features{grid-template-columns:1fr}}
+
+  /* 安装 */
+  .install{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:26px}
+  .step{background:var(--bg);border-radius:14px;padding:20px}
+  .step .n{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;
+    font-size:13px;display:grid;place-items:center;margin-bottom:12px;font-weight:600}
+  .step h3{font-size:14.5px;margin-bottom:5px}
+  .step p{font-size:13px;color:var(--muted)}
+  @media(max-width:820px){.steps{grid-template-columns:1fr}}
+
+  .notice{display:flex;gap:12px;background:#fff8e6;border:1px solid #f3e2b3;border-radius:14px;padding:16px 18px}
+  .notice .ico{font-size:18px;line-height:1.4}
+  .notice h4{font-size:14px;margin-bottom:4px}
+  .notice p{font-size:13px;color:#6b5c2e;line-height:1.7}
+  .notice code{background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:12.5px}
+
+  /* FAQ */
+  .faq{max-width:760px;margin:0 auto}
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+  details[open]{border-color:#d8e6fb}
+  summary{cursor:pointer;font-size:14.5px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--muted);font-weight:400}
+  details[open] summary::after{content:"−"}
+  details p{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.75}
+
+  /* 下载区 */
+  .download{text-align:center;background:
+    radial-gradient(700px 320px at 50% 0%,rgba(10,132,255,.14),transparent 65%);
+    padding:72px 0}
+  .download img{width:76px;height:76px;border-radius:20px;box-shadow:0 10px 26px rgba(0,0,0,.14);margin-bottom:18px}
+  .download h2{font-size:28px;margin-bottom:8px;letter-spacing:-.01em}
+  .download p{color:var(--muted);font-size:14.5px;margin-bottom:22px}
+  .download .meta{margin-top:14px}
+  .soon{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);
+    border:1px dashed #cfcfd6;border-radius:980px;padding:6px 14px;margin-top:16px}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;color:#9a9aa0;font-size:12.5px}
+  .foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="ClipBridge">ClipBridge</a>
+    <nav class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#install">安装</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <a class="btn" href="downloads/ClipBridge-1.0.dmg" download>下载 macOS 版</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">● 局域网直连 · 无需登录</span>
+        <h1>Mac 与手机，<br>复制粘贴<em>无缝衔接</em></h1>
+        <p class="lede">ClipBridge 让 Mac 上复制的内容直接出现在华为手机剪贴板里；手机复制的，点一下就能到 Mac。全程局域网点对点传输，不经过任何服务器。</p>
+        <div class="cta">
+          <a class="btn" href="downloads/ClipBridge-1.0.dmg" download>下载 macOS 版 · 1.1 MB</a>
+          <a class="btn ghost" href="#install">查看安装说明</a>
+        </div>
+        <p class="meta">macOS 13 及以上 · 搭配 HarmonyOS NEXT 手机</p>
+      </div>
+      <div class="phone">
+        <img src="assets/phone.jpg" alt="ClipBridge 手机端界面">
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>为“随手复制”设计</h2>
+        <p>不用打开窗口、不用登录账号、不用连网盘</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 9h13l-3-3"/><path d="M20 15H7l3 3"/></svg></div>
+          <h3>双向同步</h3>
+          <p>Mac 复制文字或图片，手机直接粘贴；手机复制后点一下，内容就到 Mac 剪贴板。</p>
+        </div>
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8"/><path d="M18.4 18.4a9 9 0 0 0 0-12.8"/></svg></div>
+          <h3>局域网直连</h3>
+          <p>数据只在两台设备之间传输，不经过云端，不收集任何信息，断网也能用。</p>
+        </div>
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg></div>
+          <h3>自动发现</h3>
+          <p>基于 Bonjour 自动找到同一网络下的手机，换了 IP 也不用重新配置。</p>
+        </div>
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4h-4"/></svg></div>
+          <h3>断线自愈</h3>
+          <p>心跳检测连接状态，手机重启服务或网络抖动后，3 秒内自动重连。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="install" id="install">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>三步开始使用</h2>
+        <p>安装到配对，通常不到一分钟</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="n">1</div>
+          <h3>安装 Mac 端</h3>
+          <p>打开 DMG，把 ClipBridge 拖进「应用程序」。首次打开见下方提示。</p>
+        </div>
+        <div class="step">
+          <div class="n">2</div>
+          <h3>记下配对码</h3>
+          <p>点菜单栏的剪贴板图标，或按 <code>⌥⌘V</code>，面板底部有 6 位配对码。</p>
+        </div>
+        <div class="step">
+          <div class="n">3</div>
+          <h3>手机填码并启动</h3>
+          <p>手机打开 ClipBridge，填入同一个配对码，点「启动服务」即可自动连接。</p>
+        </div>
+      </div>
+
+      <div class="notice">
+        <div class="ico">⚠️</div>
+        <div>
+          <h4>首次打开提示「无法验证开发者」怎么办</h4>
+          <p>当前版本使用临时签名（ad-hoc），在其他 Mac 上首次打开会被 Gatekeeper 拦截。解决方式任选其一：<br>
+          <strong>A.</strong> 在「访达」里 <strong>右键（或 Control 点按）</strong> ClipBridge → 选择「打开」→ 弹窗里再点「打开」；<br>
+          <strong>B.</strong> 打开「系统设置 → 隐私与安全性」，在页面下方找到「已阻止使用 ClipBridge」，点「仍要打开」并输入密码。<br>
+          注意：直接双击不会出现「打开」按钮，必须用上面两种方式之一。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>常见问题</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>为什么手机方向需要点一下「粘贴」？</summary>
+          <p>鸿蒙把「后台读取剪贴板」列为受限能力，普通应用无法静默读取，系统只允许通过「粘贴控件」由用户点击授权。这是平台规则，Mac 方向不受此限制，所以是自动的。</p>
+        </details>
+        <details>
+          <summary>支持哪些设备？</summary>
+          <p>Mac 端需要 macOS 13 及以上；手机端目前适配 HarmonyOS NEXT。两端需要连接同一台路由器的同一网段。</p>
+        </details>
+        <details>
+          <summary>我的剪贴板内容会被上传吗？</summary>
+          <p>不会。所有数据只在你的 Mac 和手机之间通过局域网传输，不经过任何服务器，也没有账号体系与统计上报。</p>
+        </details>
+        <details>
+          <summary>手机锁屏后连接断了怎么办？</summary>
+          <p>鸿蒙为省电会挂起后台应用。重新打开 ClipBridge 即可恢复，Mac 端会自动重连。建议在手机「设置 → 电池 → 应用耗电管理」中允许 ClipBridge 后台活动。</p>
+        </details>
+        <details>
+          <summary>图片也能同步吗？</summary>
+          <p>可以。单张图片上限 8 MB，超过会被跳过。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="download">
+    <div class="wrap">
+      <img src="assets/icon.png" alt="ClipBridge">
+      <h2>现在就把剪贴板连起来</h2>
+      <p>下载 macOS 版，搭配手机端即可使用</p>
+      <a class="btn" href="downloads/ClipBridge-1.0.dmg" download>下载 ClipBridge-1.0.dmg</a>
+      <div class="meta">macOS 13+ · 1.1 MB</div>
+      <div><span class="soon">HarmonyOS 版本内测中</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 ClipBridge · 局域网剪贴板同步工具</span>
+    <span>由 GitHub Pages 托管</span>
+  </div>
+</footer>
+
+</body>
+</html>
