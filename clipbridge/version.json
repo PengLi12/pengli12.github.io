@@ -1,0 +1,9 @@
+{
+  "version": "1.2.0",
+  "date": "2026-12-16",
+  "notes": "新增「关于闪剪接力」与「检查更新」；连接失败原因与排查建议；跨网段自动连接修复",
+  "mac": "https://pengli12.github.io/clipbridge/downloads/ClipBridge-1.2.0.dmg",
+  "windows": "https://pengli12.github.io/clipbridge/downloads/ClipBridge-Windows-1.2.0.zip",
+  "harmony": "https://appgallery.huawei.com/app/detail?id=com.pengli.clipbridge&channelId=SHARE&source=appshare",
+  "website": "https://pengli12.github.io/clipbridge/"
+}
