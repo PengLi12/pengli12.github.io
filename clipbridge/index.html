@@ -192,7 +192,7 @@
       <a href="#faq">常见问题</a>
       <a href="#changelog">更新日志</a>
     </nav>
-    <a class="btn" id="nav-download" href="downloads/ClipBridge-1.2.0.dmg" download>下载 macOS 版</a>
+    <a class="btn" id="nav-download" href="downloads/ClipBridge-1.3.0.dmg" download>下载 macOS 版</a>
   </div>
 </header>
 
@@ -204,8 +204,8 @@
         <h1>电脑与手机，<br>复制粘贴<em>无缝衔接</em></h1>
         <p class="lede">闪剪接力让电脑上复制的内容直接出现在华为手机剪贴板里；手机复制的，点一下就能到电脑。支持 macOS 与 Windows，全程局域网点对点传输，不经过任何服务器。</p>
         <div class="cta">
-          <a class="btn" id="hero-primary" href="downloads/ClipBridge-1.2.0.dmg" download>下载 macOS 版 · 1.4 MB</a>
-          <a class="btn ghost" id="hero-secondary" href="downloads/ClipBridge-Windows-1.2.0.zip" download>下载 Windows 版 · 63 MB</a>
+          <a class="btn" id="hero-primary" href="downloads/ClipBridge-1.3.0.dmg" download>下载 macOS 版 · 1.6 MB</a>
+          <a class="btn ghost" id="hero-secondary" href="downloads/ClipBridge-Windows-1.3.0.zip" download>下载 Windows 版 · 63 MB</a>
         </div>
         <p class="meta">macOS 13+ · Windows 10/11 · 搭配 HarmonyOS NEXT 手机</p>
       </div>
@@ -352,11 +352,11 @@
       <h2>现在就把剪贴板连起来</h2>
       <p>选择你的电脑系统，下载后与手机端配对即可使用</p>
       <div class="cta" style="justify-content:center">
-        <a class="btn" id="dl-primary" href="downloads/ClipBridge-1.2.0.dmg" download>下载 macOS 版</a>
-        <a class="btn ghost" id="dl-secondary" href="downloads/ClipBridge-Windows-1.2.0.zip" download>下载 Windows 版</a>
+        <a class="btn" id="dl-primary" href="downloads/ClipBridge-1.3.0.dmg" download>下载 macOS 版</a>
+        <a class="btn ghost" id="dl-secondary" href="downloads/ClipBridge-Windows-1.3.0.zip" download>下载 Windows 版</a>
         <a class="btn ghost" href="https://appgallery.huawei.com/app/detail?id=com.pengli.clipbridge&amp;channelId=SHARE&amp;source=appshare" target="_blank" rel="noopener">华为应用市场下载</a>
       </div>
-      <div class="meta" id="dl-meta">macOS 13+ · 1.4 MB　|　Windows 10/11 · 63 MB（免安装单文件）　|　HarmonyOS NEXT · 华为应用市场</div>
+      <div class="meta" id="dl-meta">macOS 13+ · 1.6 MB　|　Windows 10/11 · 63 MB（免安装单文件）　|　HarmonyOS NEXT · 华为应用市场</div>
       <div><span class="soon">手机端需 HarmonyOS NEXT 5.0 及以上，华为应用市场搜索「闪剪接力」</span></div>
     </div>
   </section>
@@ -393,8 +393,23 @@
     <div class="changelog">
       <div class="release">
         <div class="release-head">
-          <span class="ver">v1.2.0</span>
+          <span class="ver">v1.3.0</span>
           <span class="tag">最新</span>
+          <span class="date">2026-12-23</span>
+        </div>
+        <ul>
+          <li>新增 <strong>繁體中文、English、日本語、한국어</strong> 多语言支持，自动跟随系统语言</li>
+          <li>锁屏或切到后台时<strong>保持连接</strong>，回到 App 立即恢复，不再反复断开重连</li>
+          <li>自动选择正确的网卡连接，手机换网络后<strong>自动更新地址</strong></li>
+          <li>电脑端显示手机真实机型名，手机端显示电脑名称</li>
+          <li>电脑端「最近同步」新增「清除记录」，面板高度随内容自适应</li>
+          <li>隐私政策更新：适用范围加入 Windows 客户端</li>
+          <li>官网支持多语言切换，更新产品截图</li>
+        </ul>
+      </div>
+      <div class="release">
+        <div class="release-head">
+          <span class="ver">v1.2.0</span>
           <span class="date">2026-12-16</span>
         </div>
         <ul>
@@ -486,8 +501,8 @@
   var isWindows = /Windows/i.test(ua) || /Win(32|64)/i.test(plat);
   var isMac = /Macintosh|Mac OS X/i.test(ua) || /^Mac/i.test(plat);
 
-  var MAC = { href: 'downloads/ClipBridge-1.2.0.dmg', name: 'macOS 版', size: '1.4 MB', note: 'macOS 13+' };
-  var WIN = { href: 'downloads/ClipBridge-Windows-1.2.0.zip', name: 'Windows 版', size: '63 MB', note: 'Windows 10/11' };
+  var MAC = { href: 'downloads/ClipBridge-1.3.0.dmg', name: 'macOS 版', size: '1.6 MB', note: 'macOS 13+' };
+  var WIN = { href: 'downloads/ClipBridge-Windows-1.3.0.zip', name: 'Windows 版', size: '63 MB', note: 'Windows 10/11' };
 
   var copyBtn = document.getElementById('copy-mail');
   if (copyBtn) {
