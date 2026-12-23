@@ -62,8 +62,8 @@
     var nav = document.querySelector('header .nav') || document.querySelector('header') || document.body;
     var sel = document.createElement('select');
     sel.id = 'cb-lang';
+    sel.className = 'cb-lang';
     sel.setAttribute('aria-label', 'Language');
-    sel.style.cssText = 'margin-left:14px;padding:4px 8px;border:1px solid #e6e6eb;border-radius:8px;font-size:12.5px;background:#fff;color:#1d1d1f;cursor:pointer;';
     var opts = [['zh-Hans', '简体中文'], ['zh-Hant', '繁體中文'], ['en', 'English'], ['ja', '日本語'], ['ko', '한국어']];
     for (var i = 0; i < opts.length; i++) {
       var o = document.createElement('option');
