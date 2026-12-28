@@ -1,9 +1,9 @@
 {
-  "version": "1.3.1",
+  "version": "1.3.2",
   "date": "2026-12-28",
-  "notes": "新增扫码配对（手机扫电脑端二维码自动填入配对码）；新增敏感剪贴板过滤（密码等不再自动同步）",
-  "mac": "https://pengli12.github.io/clipbridge/downloads/ClipBridge-1.3.1.dmg",
-  "windows": "https://pengli12.github.io/clipbridge/downloads/ClipBridge-Windows-1.3.1.zip",
+  "notes": "新增文件互传：手机与电脑之间可直接发送文件（单文件上限 200 MB）",
+  "mac": "https://pengli12.github.io/clipbridge/downloads/ClipBridge-1.3.2.dmg",
+  "windows": "https://pengli12.github.io/clipbridge/downloads/ClipBridge-Windows-1.3.2.zip",
   "harmony": "https://appgallery.huawei.com/app/detail?id=com.pengli.clipbridge&channelId=SHARE&source=appshare",
   "website": "https://pengli12.github.io/clipbridge/"
 }
